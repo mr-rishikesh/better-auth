@@ -199,7 +199,7 @@ export default function DashboardClientPage() {
               </div>
             </div>
           </div>
-        </div>
+         </div>
       </main>
     </div>
   );

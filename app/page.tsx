@@ -147,7 +147,7 @@ export default function Home() {
                     </span>
                   </div>
                   <span className="text-gray-700">
-                    Choose your preferred sign-in method
+                  Choose your preferred sign-in method  
                   </span>
                 </div>
                 <div className="flex items-center space-x-3">
