@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { SignIn, SignUp } from "@/lib/actions/auth-actions";
 
 export default function AuthClientPage() {
   const [isSignIn, setIsSignIn] = useState(true);
@@ -39,9 +40,18 @@ export default function AuthClientPage() {
 
     try {
       if (isSignIn) {
-        console.log("Signed in");
+        const res:any = await SignIn(email , password);
+        
+        if(!res.user) {
+          setError("Invalid credincials")
+        }
+      
       } else {
-        console.log("Signed up");
+       const res:any = await SignUp(email , password , name)
+       console.log("res",res)
+         if(!res.user) {
+          setError("something error dfs")
+        }
       }
     } catch (err) {
       setError(
@@ -217,6 +227,9 @@ export default function AuthClientPage() {
             </div>
 
             <button
+
+            
+              
               type="submit"
               disabled={isLoading}
               className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"

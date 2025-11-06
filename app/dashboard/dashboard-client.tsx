@@ -1,14 +1,20 @@
 "use client";
+import { SignOut } from "@/lib/actions/auth-actions";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function DashboardClientPage() {
+  
   const router = useRouter();
 
   // Redirect to auth if not authenticated
 
   const handleSignOut = async () => {
-    alert("Signed out");
+    // alert("Signed out");
+
+    const res = await SignOut();
+    router.push("/auth")
+
   };
 
   return (
