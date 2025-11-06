@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { SignIn, SignUp } from "@/lib/actions/auth-actions";
+import { SignIn, SignInSocial, SignUp } from "@/lib/actions/auth-actions";
 
 export default function AuthClientPage() {
   const [isSignIn, setIsSignIn] = useState(true);
@@ -19,8 +19,14 @@ export default function AuthClientPage() {
   const handleSocialAuth = async (provider: "google" | "github") => {
     setIsLoading(true);
     setError("");
+    
+         try {  
+  
 
-    try {
+         const res:any = await SignInSocial(provider);
+      
+
+ 
       console.log("Logged in with", provider);
     } catch (err) {
       setError(

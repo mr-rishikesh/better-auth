@@ -1,6 +1,7 @@
 "use server"
 import { headers } from "next/headers";
 import {auth } from "../auth"
+import { redirect } from "next/navigation";
 
 
 export  const  SignIn = async (email : string , password:string)  => {
@@ -33,6 +34,19 @@ export  const  SignUp = async (email : string , password : string, name : string
    });
 
    return response
+} 
+
+export  const  SignInSocial = async (provider : "google" | "github")  => {
+
+    const {url} = await auth.api.signInSocial({
+    body: {
+         provider,
+         callbackURL:'https://localhost:3000/dashboard'
+    },
+   // returns a response object instead of data
+   });
+   if(url)
+   redirect(url)
 } 
 
 export const SignOut = async () => {
